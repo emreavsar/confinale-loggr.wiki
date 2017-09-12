@@ -13,7 +13,7 @@ Bringing them together with relationships
 Working out the attributes and relationships more detailed
 ![detailed diagram](https://i.imgur.com/4QxqGz4.jpg)
 
-### JDL Studio
+### JDL Studio (30min)
 With JHipster there comes the JDL Studio which should make life easier when handling with entities. So I tried it out, and after some attempts (there are some constraints like extending the User entity is not supported) the domain model had to be simplified for the prototype purpose.
 
 ![JDL Studio Domain](https://i.imgur.com/S6K0RBw.png)
@@ -42,7 +42,7 @@ Approval of worklogs was due to simplification of the domain (before there was a
 
 The use case was not fully implemented, since the requirement was to implement approval on weekly or monthly basis and current implementation does work only for single worklogs.
 
-## UC4: Statistics (1h)
+## UC4: Statistics (1.5h)
 This part was fairly new, no JHipster generated classes and views. 
 
 ### Frontend
