@@ -13,7 +13,7 @@ Bringing them together with relationships
 Working out the attributes and relationships more detailed
 ![detailed diagram](https://i.imgur.com/4QxqGz4.jpg)
 
-### JDL Studio (30min)
+### JDL Studio (15min)
 With JHipster there comes the JDL Studio which should make life easier when handling with entities. So I tried it out, and after some attempts (there are some constraints like extending the User entity is not supported) the domain model had to be simplified for the prototype purpose.
 
 ![JDL Studio Domain](https://i.imgur.com/S6K0RBw.png)
