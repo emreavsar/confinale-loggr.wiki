@@ -55,6 +55,39 @@ With usage of `angular-cli` I've created a new `StatisticModule` inside the fron
 ### Backend
 Since there were already some services around (initially generated) and the `WorkLogService` was exactly describing the hours booked in projects, I used this service to extend it with my statistic related functionality.
 
+I implemented two methods accross the RESTful Controller (`WorkLogResource`), which interacts with the service and returns a list of Name (Either project name or employee name) mapped to a sum of booked hours.
+
+The statistics are calculated in the Java business logic and not within the Query:
+```
+ @Override
+    public Map<String, Double> getStatisticPerEmployee() {
+        log.debug("Request statistic per employee.");
+        Map<String, Double> statistics = new HashMap<>();
+
+        // unfortunately it is not possible to calculate on times with jpa queries in repository, so first get all bookedHours and then map them with calculating the difference
+        List<WorkLog> allWorkLogs = workLogRepository.findAll();
+
+        Map<User, List<WorkLog>> employeeWorkLogs = allWorkLogs
+            .stream()
+            .collect(Collectors.groupingBy(WorkLog::getCreator));
+
+        employeeWorkLogs
+            .forEach((user, workLogs) -> {
+                Double bookedHoursOfEmployee = workLogs
+                    .stream()
+                    .mapToDouble(workLog -> betweenWithFraction(workLog.getStartDate(), workLog.getEndDate()))
+                    .sum();
+                statistics.put(user.getFirstName() + " " + user.getLastName() + " (" + user.getLogin() + ")", bookedHoursOfEmployee);
+            });
+
+        return statistics;
+    }
+```
+
+Reason for that is quite easy to understand:
+* The code has not to be performant, we're working on a prototype. Our focus is to get a prototype working as soon as possible with as much features as possible.
+* Implementation with `@Query("jpa query")` has no support for calculation of timestamp differences. So either the model has to be changed (adding a property `bookedHours`, which introduces unnecessary more redundancy) or a non JPA Query has to be implemented.
+
 ## Learnings / Notes
 Using jHipster saves a lot of work, but as always when everything has its downsides. By creating a whole bunch of classes, lots of control gets lost. The developer has to find the proper file in the jungle of created files. I usually prefer to have the overview of the architecture, rather than having a automagically working system.
 
