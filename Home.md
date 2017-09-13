@@ -88,6 +88,13 @@ Reason for that is quite easy to understand:
 * The code has not to be performant, we're working on a prototype. Our focus is to get a prototype working as soon as possible with as much features as possible.
 * Implementation with `@Query("jpa query")` has no support for calculation of timestamp differences. So either the model has to be changed (adding a property `bookedHours`, which introduces unnecessary more redundancy) or a non JPA Query has to be implemented.
 
+## After 4 Hours
+I took the time to implement the karma javascript unit tests for the `StatisticOverviewComponent` and  `StatisticDetailComponent`.
+
+Also I worked out the heroku deployment, which is accessible here https://confinale-loggr.herokuapp.com
+
+I also worked on the statistic components to show a loading indicator and a showing message when no statistics were found to increase the user experience on this page.
+
 ## Learnings / Notes
 Using jHipster saves a lot of work, but as always when everything has its downsides. By creating a whole bunch of classes, lots of control gets lost. The developer has to find the proper file in the jungle of created files. I usually prefer to have the overview of the architecture, rather than having a automagically working system.
 
